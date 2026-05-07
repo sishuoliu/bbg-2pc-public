@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "bbg-2pc": {
+      "command": "bbg-mcp"
+    }
+  }
+}

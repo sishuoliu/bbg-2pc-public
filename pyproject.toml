@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bbg-2pc"
+version = "0.5.4"
+description = "Bloomberg two-PC bridge with Python and Windows .NET server paths"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "requests>=2.31.0",
+  "tzdata>=2024.1; platform_system == 'Windows'"
+]
+authors = [
+  { name = "bbg-2pc contributors" }
+]
+keywords = ["bloomberg", "mcp", "desktop-api", "ssh-tunnel", "agents"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+
+[project.urls]
+Homepage = "https://github.com/sishuoliu/bbg-2pc-public"
+Repository = "https://github.com/sishuoliu/bbg-2pc-public"
+Issues = "https://github.com/sishuoliu/bbg-2pc-public/issues"
+
+[project.optional-dependencies]
+http = [
+  "mcp>=1.26.0,<2"
+]
+
+[project.scripts]
+bbg2pc = "bbg2pc.cli:main"
+bbg = "bbg2pc.cli:main"
+bbg-mcp = "bbg2pc.mcp_server:main"
+bbg2pc-mcp = "bbg2pc.mcp_server:main"
+bbg-mcp-http = "bbg2pc.mcp_server:http_main"
+
+[tool.setuptools]
+packages = ["bbg2pc"]
+
+[tool.setuptools.data-files]
+"bbg2pc/scripts" = [
+  "scripts/bootstrap_bloomberg_workstation.ps1",
+  "scripts/build_bloomberg_api_server.ps1",
+  "scripts/install_bloomberg_api_watchdog.ps1",
+  "scripts/install_bloomberg_api_scheduled_task.ps1",
+  "scripts/start_bloomberg_api_server_from_env.ps1",
+  "scripts/uninstall_bloomberg_api_watchdog.ps1",
+  "scripts/uninstall_bloomberg_api_scheduled_task.ps1",
+  "scripts/verify_runtime.ps1",
+  "scripts/watch_bloomberg_api_server.ps1",
+]
+"bbg2pc/bbg2pc" = [
+  "bbg2pc/BloombergBridgeServer.cs",
+  "bbg2pc/MarketDataHub.cs",
+]
+"bbg2pc/powershell" = ["powershell/Bbg2PcClient.psm1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
